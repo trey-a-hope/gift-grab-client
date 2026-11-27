@@ -16,7 +16,7 @@ class FriendListBloc extends Bloc<FriendListEvent, FriendListState> {
   final SessionService sessionService;
 
   FriendListBloc(this.friendshipState, this.client, this.sessionService)
-      : super(FriendListState(friendshipState)) {
+    : super(FriendListState(friendshipState)) {
     on<InitialFetch>(_onInitialFetch);
     on<FetchMore>(_onFetchMore);
     on<FetchFriends>(_onFetchFriends);
@@ -41,38 +41,37 @@ class FriendListBloc extends Bloc<FriendListEvent, FriendListState> {
   Future<void> _onFetchFriends(
     FetchFriends event,
     Emitter<FriendListState> emit,
-  ) async =>
-      await runWithErrorHandling(
-        action: () async {
-          final session = (await sessionService.getSession()).fold(
-            (success) => success,
-            (error) => throw error,
-          );
-
-          final friendList = await client.listFriends(
-            session: session,
-            friendshipState: friendshipState,
-            cursor: state.cursor,
-            limit: Globals.friendListLimit,
-          );
-
-          if (friendList.friends == null) {
-            emit(state.copyWith());
-            return;
-          }
-
-          final friends = friendList.friends!;
-          final cursor = friendList.cursor;
-
-          emit(
-            state.copyWith(
-              friends: [...state.friends, ...friends],
-              cursor: friendList.cursor.nullIfEmpty,
-              clearCursor: cursor.nullIfEmpty == null,
-            ),
-          );
-        },
-        emit: emit,
-        state: state,
+  ) async => await runWithErrorHandling(
+    action: () async {
+      final session = (await sessionService.getSession()).fold(
+        (success) => success,
+        (error) => throw error,
       );
+
+      final friendList = await client.listFriends(
+        session: session,
+        friendshipState: friendshipState,
+        cursor: state.cursor,
+        limit: Globals.friendListLimit,
+      );
+
+      if (friendList.friends.isEmpty) {
+        emit(state.copyWith());
+        return;
+      }
+
+      final friends = friendList.friends;
+      final cursor = friendList.cursor;
+
+      emit(
+        state.copyWith(
+          friends: [...state.friends, ...friends],
+          cursor: friendList.cursor.nullIfEmpty,
+          clearCursor: cursor.nullIfEmpty == null,
+        ),
+      );
+    },
+    emit: emit,
+    state: state,
+  );
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gift_grab_client/data/configuration/gap_sizes.dart';
 import 'package:gift_grab_client/data/enums/go_routes.dart';
 import 'package:gift_grab_client/presentation/widgets/network_circle_avatar.dart';
@@ -19,16 +19,11 @@ class GroupListTile extends StatelessWidget {
       child: GestureDetector(
         onTap: () => context.goNamed(
           GoRoutes.GROUP_DETAILS.name,
-          pathParameters: {
-            'group_id': group.id,
-          },
+          pathParameters: {'group_id': group.id},
         ),
         child: Row(
           children: [
-            NetworkCircleAvatar(
-              imgUrl: group.avatarUrl,
-              radius: 25,
-            ),
+            NetworkCircleAvatar(imgUrl: group.avatarUrl, radius: 25),
             GapSizes.mediumGap,
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,11 +42,7 @@ class GroupListTile extends StatelessWidget {
             ),
             const Spacer(),
             GapSizes.mediumGap,
-            CircleAvatar(
-              child: Text(
-                '${group.edgeCount}/${group.maxCount}',
-              ),
-            ),
+            CircleAvatar(child: Text('${group.edgeCount}/${group.maxCount}')),
           ],
         ),
       ),

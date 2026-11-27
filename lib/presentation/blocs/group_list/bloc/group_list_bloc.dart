@@ -15,11 +15,8 @@ class GroupListBloc extends Bloc<GroupListEvent, GroupListState> {
   final NakamaBaseClient client;
   final SessionService sessionService;
 
-  GroupListBloc(
-    this.uid,
-    this.client,
-    this.sessionService,
-  ) : super(const GroupListState()) {
+  GroupListBloc(this.uid, this.client, this.sessionService)
+    : super(const GroupListState()) {
     on<InitialFetch>(_onInitialFetch);
     on<FetchMore>(_onFetchMore);
     on<FetchGroups>(_onFetchGroups);
@@ -46,55 +43,54 @@ class GroupListBloc extends Bloc<GroupListEvent, GroupListState> {
   Future<void> _onFetchGroups(
     FetchGroups event,
     Emitter<GroupListState> emit,
-  ) async =>
-      await runWithErrorHandling(
-        action: () async {
-          final session = (await sessionService.getSession()).fold(
-            (success) => success,
-            (error) => throw error,
-          );
-
-          late List<Group> groups;
-          late String? cursor;
-
-          if (uid == null) {
-            final groupList = await client.listGroups(
-              session: session,
-              cursor: state.cursor,
-              name: state.query,
-              limit: Globals.groupListLimit,
-            );
-
-            groups = groupList.groups ?? [];
-            cursor = groupList.cursor.nullIfEmpty;
-          } else {
-            final groupList = await client.listUserGroups(
-                session: session,
-                cursor: state.cursor,
-                limit: Globals.groupListLimit,
-                userId: uid!);
-
-            groups = groupList.userGroups?.map((ug) => ug.group).toList() ??
-                <Group>[];
-            cursor = groupList.cursor.nullIfEmpty;
-          }
-
-          if (groups.isEmpty) {
-            emit(state.copyWith());
-            return;
-          }
-
-          emit(
-            state.copyWith(
-              groups: [...state.groups, ...groups],
-              cursor: cursor,
-              clearCursor: cursor.nullIfEmpty == null,
-            ),
-          );
-        },
-        emit: emit,
-        state: state,
+  ) async => await runWithErrorHandling(
+    action: () async {
+      final session = (await sessionService.getSession()).fold(
+        (success) => success,
+        (error) => throw error,
       );
+
+      late List<Group> groups;
+      late String? cursor;
+
+      if (uid == null) {
+        final groupList = await client.listGroups(
+          session: session,
+          cursor: state.cursor,
+          name: state.query,
+          limit: Globals.groupListLimit,
+        );
+
+        groups = groupList.groups;
+        cursor = groupList.cursor.nullIfEmpty;
+      } else {
+        final groupList = await client.listUserGroups(
+          session: session,
+          cursor: state.cursor,
+          limit: Globals.groupListLimit,
+          userId: uid!,
+        );
+
+        groups = groupList.userGroups.map((ug) => ug.group).toList();
+        cursor = groupList.cursor.nullIfEmpty;
+      }
+
+      if (groups.isEmpty) {
+        emit(state.copyWith());
+        return;
+      }
+
+      emit(
+        state.copyWith(
+          groups: [...state.groups, ...groups],
+          cursor: cursor,
+          clearCursor: cursor.nullIfEmpty == null,
+        ),
+      );
+    },
+    emit: emit,
+    state: state,
+  );
 
   Future<void> _onSearchGroup(
     SearchGroup event,
@@ -108,11 +104,5 @@ class GroupListBloc extends Bloc<GroupListEvent, GroupListState> {
   Future<void> _onClearSearch(
     ClearSearch event,
     Emitter<GroupListState> emit,
-  ) async =>
-      emit(
-        state.copyWith(
-          query: '',
-          groups: [],
-        ),
-      );
+  ) async => emit(state.copyWith(query: '', groups: []));
 }

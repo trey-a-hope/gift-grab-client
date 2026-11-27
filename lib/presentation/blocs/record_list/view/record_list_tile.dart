@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gift_grab_client/data/configuration/gap_sizes.dart';
 import 'package:gift_grab_client/data/constants/label_text.dart';
@@ -59,7 +59,7 @@ class RecordListTile extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsetsGeometry.all(4),
                 child: Text(
-                  '${entry.record.rank?.ordinal}',
+                  '${entry.record.rank}'.ordinal,
                   style: theme.textTheme.headlineLarge,
                 ),
               ),

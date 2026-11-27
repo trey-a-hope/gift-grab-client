@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gift_grab_client/data/enums/go_routes.dart';
 import 'package:gift_grab_client/presentation/widgets/network_circle_avatar.dart';
 import 'package:go_router/go_router.dart';
@@ -20,14 +20,9 @@ class UserListTile extends StatelessWidget {
       ),
       onTap: () => context.pushNamed(
         GoRoutes.PROFILE.name,
-        pathParameters: {
-          'uid': user.id,
-        },
+        pathParameters: {'uid': user.id},
       ),
-      leading: NetworkCircleAvatar(
-        imgUrl: user.avatarUrl,
-        radius: 25,
-      ),
+      leading: NetworkCircleAvatar(imgUrl: user.avatarUrl, radius: 25),
     );
   }
 }

@@ -1,30 +1,26 @@
 import 'dart:async';
 
 import 'package:clerk_flutter/clerk_flutter.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gift_grab_client/core/di_container.dart';
 import 'package:gift_grab_client/core/logging.dart';
-import 'package:gift_grab_client/data/configuration/app_routes.dart';
 import 'package:gift_grab_client/data/configuration/gap_sizes.dart';
 import 'package:gift_grab_client/data/configuration/signal_observer.dart';
 import 'package:gift_grab_client/data/constants/globals.dart';
+import 'package:gift_grab_client/gift_grab_client_app.dart';
 import 'package:gift_grab_client/presentation/cubits/group_refresh/group_refresh.dart';
 import 'package:gift_grab_client/presentation/services/modal_service.dart';
 import 'package:gift_grab_client/util/window_manager_util.dart';
-import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:lottie/lottie.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nakama/nakama.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:universal_platform/universal_platform.dart';
 import 'package:signals/signals_flutter.dart';
 
 // TODO (Trey) - Add timeout for clerk auth request
 late PackageInfo packageInfo;
-late GoRouter _router;
 void main() async {
   // debugPaintSizeEnabled = true;
   SignalsObserver.instance = SignalObserver(logger);
@@ -69,8 +65,7 @@ class _AppInitializerState extends State<AppInitializer> {
     try {
       final authState = ClerkAuth.of(context, listen: false);
       await configureDependencies(clerkAuthState: authState);
-      // NOTE: MUST come after `configureDependencies` is called.
-      _router = appRouter(context);
+
       await _initEnvVars();
       setState(() => _isInitialized = true);
     } catch (e) {
@@ -135,44 +130,10 @@ class MyAppPage extends StatelessWidget {
             create: (context) => GroupRefreshCubit(),
           ),
         ],
-        child: const MyAppView(),
+        child: const GiftGrabClientApp(),
       ),
     );
   }
 }
 
-class MyAppView extends StatelessWidget {
-  final _font = GoogleFonts.aBeeZee;
-
-  const MyAppView({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ShadApp.router(
-      debugShowCheckedModeBanner: false,
-      theme: ShadThemeData(
-        brightness: Brightness.light,
-        colorScheme: const ShadNeutralColorScheme.light(),
-        textTheme: ShadTextTheme.fromGoogleFont(_font),
-      ),
-      darkTheme: ShadThemeData(
-        brightness: Brightness.dark,
-        colorScheme: const ShadNeutralColorScheme.dark(),
-        textTheme: ShadTextTheme.fromGoogleFont(_font),
-      ),
-      themeMode: ThemeMode.dark,
-      title: 'Gift Grab',
-      routerConfig: _router,
-    );
-  }
-}
-
-Future<void> _initEnvVars() async {
-  // const fluoApiKeyEncoded = String.fromEnvironment('FLUO_API_KEY');
-  // if (fluoApiKeyEncoded.isEmpty) {
-  //   throw Exception('Fluo api key is empty');
-  // }
-  // final fluoApiKey = utf8.decode(base64.decode(fluoApiKeyEncoded));
-
-  // Globals.FLUO_API_KEY = fluoApiKey;
-}
+Future<void> _initEnvVars() async {}

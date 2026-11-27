@@ -1,7 +1,7 @@
 name: gift_grab_client
 description: A game made using Flame where users grab presents to increase their scores.
 publish_to: "none"
-version: 26.11.2+84
+version: 26.11.3+85
 
 environment:
   sdk: ">=3.12.0 <4.0.0"
@@ -17,6 +17,10 @@ dependencies:
   # Note: Clerk is currently not supported on web
   # https://github.com/clerk-community/clerk-sdk-flutter/issues/302
   # (waiting on release version)
+  phone_gate:
+    git:
+      url: https://github.com/trey-a-hope/phone-gate.git
+      ref: main
   clerk_flutter: ^0.0.18-beta
   collection: ^1.19.1
   cupertino_icons: ^1.0.8
@@ -54,6 +58,7 @@ dependencies:
   webview_flutter_platform_interface: ^2.15.1
   webview_flutter_wkwebview: ^3.26.0
   window_manager: ^0.5.1
+  material_ui: ^1.11.1
 
 dev_dependencies:
   flutter_test:

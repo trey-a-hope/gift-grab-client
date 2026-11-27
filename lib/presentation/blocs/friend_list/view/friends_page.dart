@@ -1,15 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:gift_grab_client/presentation/blocs/friend_list/view/view.dart';
 import 'package:gift_grab_ui/widgets/gg_scaffold_widget.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nakama/nakama.dart';
 
 class FriendsPage extends StatelessWidget {
-  static const _tabs = [
-    'Friends',
-    'Invites',
-    'Requests',
-    'Blocked',
-  ];
+  static const _tabs = ['Friends', 'Invites', 'Requests', 'Blocked'];
 
   static const _tabsContent = [
     FriendListPage(FriendshipState.mutual),
@@ -37,17 +32,10 @@ class FriendsPage extends StatelessWidget {
               indicatorColor: Colors.white,
               unselectedLabelColor: Colors.grey,
               tabs: _tabs
-                  .map((tab) => Text(
-                        tab,
-                        style: theme.textTheme.titleLarge,
-                      ))
+                  .map((tab) => Text(tab, style: theme.textTheme.titleLarge))
                   .toList(),
             ),
-            const Expanded(
-              child: TabBarView(
-                children: _tabsContent,
-              ),
-            )
+            const Expanded(child: TabBarView(children: _tabsContent)),
           ],
         ),
       ),

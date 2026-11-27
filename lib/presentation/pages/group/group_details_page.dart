@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gift_grab_client/core/logging.dart';
 import 'package:gift_grab_client/data/configuration/gap_sizes.dart';

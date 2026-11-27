@@ -1,14 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class NetworkCircleAvatar extends StatelessWidget {
   final String? imgUrl;
   final double? radius;
 
-  const NetworkCircleAvatar({
-    this.imgUrl,
-    this.radius,
-    super.key,
-  });
+  const NetworkCircleAvatar({this.imgUrl, this.radius, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -22,11 +18,7 @@ class NetworkCircleAvatar extends StatelessWidget {
           height: radius == null ? null : radius! * 2,
           fit: BoxFit.cover,
           errorBuilder: (context, error, stackTrace) {
-            return Icon(
-              Icons.person,
-              size: radius,
-              color: Colors.grey[600],
-            );
+            return Icon(Icons.person, size: radius, color: Colors.grey[600]);
           },
           loadingBuilder: (context, child, loadingProgress) {
             if (loadingProgress == null) return child;
@@ -34,7 +26,7 @@ class NetworkCircleAvatar extends StatelessWidget {
               child: CircularProgressIndicator(
                 value: loadingProgress.expectedTotalBytes != null
                     ? loadingProgress.cumulativeBytesLoaded /
-                        loadingProgress.expectedTotalBytes!
+                          loadingProgress.expectedTotalBytes!
                     : null,
               ),
             );

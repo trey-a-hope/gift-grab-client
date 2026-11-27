@@ -16,10 +16,8 @@ class RecordListBloc extends Bloc<RecordListEvent, RecordListState> {
   final NakamaBaseClient client;
   final SessionService sessionService;
 
-  RecordListBloc(
-    this.client,
-    this.sessionService,
-  ) : super(const RecordListState()) {
+  RecordListBloc(this.client, this.sessionService)
+    : super(const RecordListState()) {
     on<InitialFetch>(_onInitialFetch);
     on<FetchMore>(_onFetchMore);
     on<FetchRecords>(_onFetchRecords);
@@ -44,41 +42,44 @@ class RecordListBloc extends Bloc<RecordListEvent, RecordListState> {
   Future<void> _onFetchRecords(
     FetchRecords event,
     Emitter<RecordListState> emit,
-  ) async =>
-      await runWithErrorHandling(
-        action: () async {
-          final session = (await sessionService.getSession()).fold(
-            (success) => success,
-            (error) => throw error,
-          );
-
-          final leaderboardRecordList = await client.listLeaderboardRecords(
-            session: session,
-            leaderboardName: Leaderboards.MONTHLY.id,
-            cursor: state.cursor,
-            limit: Globals.recordListLimit,
-          );
-
-          if (leaderboardRecordList.records == null) {
-            emit(state.copyWith());
-            return;
-          }
-
-          final records = leaderboardRecordList.records!;
-
-          final entries = await _createLeaderboardEntries(session, records);
-
-          emit(state.copyWith(
-            entries: [...state.entries, ...entries],
-            cursor: leaderboardRecordList.nextCursor.nullIfEmpty,
-          ));
-        },
-        emit: emit,
-        state: state,
+  ) async => await runWithErrorHandling(
+    action: () async {
+      final session = (await sessionService.getSession()).fold(
+        (success) => success,
+        (error) => throw error,
       );
 
+      final leaderboardRecordList = await client.listLeaderboardRecords(
+        session: session,
+        leaderboardName: Leaderboards.MONTHLY.id,
+        cursor: state.cursor,
+        limit: Globals.recordListLimit,
+      );
+
+      if (leaderboardRecordList.records.isEmpty) {
+        emit(state.copyWith());
+        return;
+      }
+
+      final records = leaderboardRecordList.records;
+
+      final entries = await _createLeaderboardEntries(session, records);
+
+      emit(
+        state.copyWith(
+          entries: [...state.entries, ...entries],
+          cursor: leaderboardRecordList.nextCursor.nullIfEmpty,
+        ),
+      );
+    },
+    emit: emit,
+    state: state,
+  );
+
   Future<List<LeaderboardEntry>> _createLeaderboardEntries(
-      Session session, List<LeaderboardRecord> records) async {
+    Session session,
+    List<LeaderboardRecord> records,
+  ) async {
     final validRecords = records.where((r) => r.ownerId != null);
     final ownerIds = validRecords.map((r) => r.ownerId!).toList();
     final users = await client.getUsers(session: session, ids: ownerIds);
@@ -86,8 +87,10 @@ class RecordListBloc extends Bloc<RecordListEvent, RecordListState> {
     final userMap = {for (final user in users) user.id: user};
 
     return validRecords
-        .map((record) =>
-            LeaderboardEntry(record: record, user: userMap[record.ownerId]!))
+        .map(
+          (record) =>
+              LeaderboardEntry(record: record, user: userMap[record.ownerId]!),
+        )
         .toList();
   }
 }

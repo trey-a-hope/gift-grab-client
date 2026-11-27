@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:gift_grab_client/data/configuration/gap_sizes.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class ModalService {
