@@ -1,4 +1,4 @@
-package com.io.gift_grab
+package com.treycodes.gift_grab
 
 import io.flutter.embedding.android.FlutterActivity
 
