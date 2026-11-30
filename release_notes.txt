@@ -1,3 +1,6 @@
 Gift Grab v26.11.4
 
 What's new
+- Gift Grab now runs on Mac, with the app category the Mac App Store needs so it can be submitted there.
+- Windows and other desktop builds get proper window sizing and can be packaged as an installer for the Microsoft Store.
+- Sign-in now supports passkeys on the web, and the Android app moves to its new com.treycodes.gift_grab app ID.
