@@ -1,7 +1,7 @@
 name: gift_grab_client
 description: A game made using Flame where users grab presents to increase their scores.
 publish_to: "none"
-version: 26.11.3+85
+version: 26.11.4+86
 
 environment:
   sdk: ">=3.12.0 <4.0.0"
@@ -52,7 +52,7 @@ dependencies:
   settings_ui: ^3.0.1
   shadcn_ui: ^0.55.0
   signals: ^7.1.0
-  sign_in_with_apple: ^7.0.1
+  # sign_in_with_apple: ^7.0.1
   universal_platform: ^1.1.0
   webview_flutter: ^4.14.1
   webview_flutter_platform_interface: ^2.15.1
