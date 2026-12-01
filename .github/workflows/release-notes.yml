@@ -1,0 +1,16 @@
+name: Update release notes
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    # Only PRs that were actually merged (not just closed)
+    if: github.event.pull_request.merged == true
+    # Shared workflow; see trey-a-hope/github-workflows/.github/workflows/release-notes.yml
+    uses: trey-a-hope/github-workflows/.github/workflows/release-notes.yml@main
